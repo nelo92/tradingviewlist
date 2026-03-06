@@ -1,4 +1,5 @@
-import { CommonModule, NgIf } from '@angular/common';
+// import { CommonModule, NgIf } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 
 import { DialogCreateListComponent } from './dialog-create-list/dialog-create-list.component';
@@ -21,7 +22,7 @@ import { ListService } from './list.service';
   declarations: [ViewListComponent, DialogCreateListComponent],
   imports: [
     // Common
-    NgIf,
+    // NgIf,
     DragDropModule,
     // Material
     MatToolbarModule,

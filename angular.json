@@ -4,10 +4,30 @@
   "newProjectRoot": "projects",
   "schematics": {
     "@schematics/angular:component": {
-      "skipTests": true
+      "skipTests": true,
+      "type": "component"
     },
     "@schematics/angular:service": {
-      "skipTests": true
+      "skipTests": true,
+      "type": "service"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
     }
   },
   "projects": {
@@ -19,11 +39,12 @@
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/tradingviewlist",
+            "outputPath": {
+              "base": "dist/tradingviewlist"
+            },
             "index": "src/index.html",
-            "main": "src/main.ts",
             "polyfills": [
               "zone.js"
             ],
@@ -43,8 +64,8 @@
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
             ],
-            "serviceWorker": true,
-            "ngswConfigPath": "ngsw-config.json"
+            "serviceWorker": "ngsw-config.json",
+            "browser": "src/main.ts"
           },
           "configurations": {
             "production": {
@@ -63,9 +84,7 @@
               "outputHashing": "all"
             },
             "development": {
-              "buildOptimizer": false,
               "optimization": false,
-              "vendorChunk": true,
               "extractLicenses": false,
               "sourceMap": true,
               "namedChunks": true,
@@ -83,10 +102,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "tradingviewlist:build:production"
+              "buildTarget": "tradingviewlist:build:production"
             },
             "development": {
-              "browserTarget": "tradingviewlist:build:development"
+              "buildTarget": "tradingviewlist:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -94,7 +113,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "tradingviewlist:build"
+            "buildTarget": "tradingviewlist:build"
           }
         },
         "test": {
@@ -120,5 +139,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "e5bc9099-0ccf-47d2-ae2f-d87ff432269d"
   }
 }
