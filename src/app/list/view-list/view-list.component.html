@@ -6,7 +6,9 @@
           <mat-form-field>
             <mat-select [formControl]="selectFormControl" [(ngModel)]="selectedList" (selectionChange)="onChangeList()"
               required>
-              <mat-option [value]="option.id" *ngFor="let option of lists">{{ option.name }}</mat-option>
+              @for (option of lists; track option) {
+                <mat-option [value]="option.id">{{ option.name }}</mat-option>
+              }
             </mat-select>
           </mat-form-field>
           <button mat-icon-button type="button" [matMenuTriggerFor]="menu">

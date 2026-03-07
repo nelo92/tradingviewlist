@@ -1,7 +1,6 @@
-import { Injectable } from '@angular/core';
-import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { inject, Injectable } from '@angular/core';
+import { collection, collectionData, deleteDoc, doc, Firestore, setDoc } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
-
 import * as CONSTANTS from '../constants';
 import { List, Symbol } from '../models/firebase.models';
 
@@ -9,25 +8,21 @@ import { List, Symbol } from '../models/firebase.models';
   providedIn: 'root',
 })
 export class ListService {
-  constructor(private store: AngularFirestore) {}
+  private store = inject(Firestore);
 
   // -- List --
 
   createList(value: string) {
     console.log('ListService - createList');
-    this.store
-      .collection(`${CONSTANTS.COLLECTION_LISTS}`)
-      .doc(value)
-      .set({ name: value })
+    const ref = doc(this.store, `${CONSTANTS.COLLECTION_LISTS}/${value}`);
+    setDoc(ref, { name: value })
       .then((doc) => console.log('Document written with ID: ', value))
       .catch((error) => console.error('Error adding document: ', error));
   }
 
   loadList(): Observable<List[]> {
     console.log('ListService - loadList');
-    const list$ = this.store
-      .collection<List>(CONSTANTS.COLLECTION_LISTS)
-      .valueChanges({ idField: 'id' });
+    const list$ = collectionData(collection(this.store, CONSTANTS.COLLECTION_LISTS), { idField: 'id' }) as Observable<List[]>;
     // create default list is no default list exist
     list$.subscribe((value) => {
       console.log('ListService - loadList - value', value);
@@ -37,50 +32,35 @@ export class ListService {
   }
 
   deleteList(list: string) {
-    this.store
-      .doc(`${CONSTANTS.COLLECTION_LISTS}/${list}`)
-      .collection(CONSTANTS.COLLECTION_SYMBOLS)
-      .ref.get()
-      .then((qry) => {
-        qry.forEach((doc) => {
-          doc.ref.delete();
-        });
+    const listDocRef = doc(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}`);
+    const symbolsCollectionRef = collection(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}`);
+    collectionData(symbolsCollectionRef, { idField: 'id' }).subscribe((symbols) => {
+      symbols.forEach((symbol) => {
+        deleteDoc(doc(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}/${symbol.id}`));
       });
-    this.store
-      .doc(`${CONSTANTS.COLLECTION_LISTS}/${list}`)
-      .delete()
-      .then(() => console.log('Document successfully deleted!'))
-      .catch((error) => console.error('Error removing document: ', error));
+      deleteDoc(listDocRef)
+        .then(() => console.log('Document successfully deleted!'))
+        .catch((error) => console.error('Error removing document: ', error));
+    });
   }
-
 
   // -- Symbol --
 
   loadSymbolOfList(list: string): Observable<Symbol[]> {
-    return this.store
-      .collection<Symbol>(
-        `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}`
-      )
-      .valueChanges({ idField: 'id' });
+    return collectionData(collection(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}`), { idField: 'id' }) as Observable<Symbol[]>;
   }
 
   createSymbolForList(symbol: string, list: string) {
-    this.store
-      .collection(
-        `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}`
-    )
-      .doc(symbol)
-      .set({ name: symbol })
+    const ref = doc(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}/${symbol}`);
+    setDoc(ref, { name: symbol })
       .then((doc) => console.log('Document written with ID: ', symbol))
       .catch((error) => console.error('Error adding document: ', error));
+
   }
 
   deleteSymbol(list: string, id: string) {
-    this.store
-      .doc(
-        `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}/${id}`
-      )
-      .delete()
+    const ref = doc(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}/${id}`);
+    deleteDoc(ref)
       .then(() => console.log('Document successfully deleted!'))
       .catch((error) => console.error('Error removing document: ', error));
   }

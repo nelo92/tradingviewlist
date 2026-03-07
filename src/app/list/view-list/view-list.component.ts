@@ -1,10 +1,8 @@
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
-import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { AfterViewInit, Component, inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTable, MatTableDataSource } from '@angular/material/table';
-
 import * as CONSTANTS from '../../constants';
 import { List, Symbol } from '../../models/firebase.models';
 import { DialogCreateListComponent } from '../dialog-create-list/dialog-create-list.component';
@@ -15,36 +13,36 @@ export interface DialogCreateListData {
 }
 
 @Component({
-  selector: 'app-view-list',
-  templateUrl: './view-list.component.html',
+    selector: 'app-view-list',
+    templateUrl: './view-list.component.html',
+    standalone: false
 })
-export class ViewListComponent implements OnInit, AfterViewInit {
+export class ViewListComponent implements OnInit, AfterViewInit { 
+
+  private formBuilder = inject(FormBuilder);
+  private dialog = inject(MatDialog);
+  private listService = inject(ListService);
+
   selectFormControl = new FormControl(null, Validators.required);
 
-  formSymbol: FormGroup = this.formBuilder.group({
-    symbol: [null, Validators.required],
-  });
+  formSymbol!: FormGroup;
 
   dataSource = new MatTableDataSource<Symbol>();
 
   displayedColumns: string[] = ['symbol', 'actions'];
 
   @ViewChild('table') table: MatTable<Symbol> | undefined;
-
   // @ViewChild(MatPaginator) paginator: MatPaginator;
 
   lists: List[] = [];
   selectedList: string = CONSTANTS.LIST_DEFAULT_NAME;
   disabledDeleteList: boolean = true;
 
-  constructor(
-    private store: AngularFirestore,
-    private formBuilder: FormBuilder,
-    private dialog: MatDialog,
-    private listService: ListService
-  ) {}
-
   ngOnInit(): void {
+    this.formSymbol = this.formBuilder.group({
+      symbol: [null, Validators.required],
+    });
+    
     console.log('init...');
     this.listService.loadList().subscribe((value) => {
       console.log('list resultat: ', value);
@@ -129,6 +127,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
       console.log('The dialog was closed');
       console.log('result: ', result);
       this.selectedList = result;
+      this.onChangeList();
       this.setDisabledDeleteList();
     });
     console.log('onOpenDialogCreateList.');
