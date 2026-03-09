@@ -22,7 +22,6 @@ import { ListService } from './list.service';
   declarations: [ViewListComponent, DialogCreateListComponent],
   imports: [
     // Common
-    // NgIf,
     DragDropModule,
     // Material
     MatToolbarModule,
