@@ -2,6 +2,7 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { AfterViewInit, Component, inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatTable, MatTableDataSource } from '@angular/material/table';
 import * as CONSTANTS from '../../constants';
 import { List, Symbol } from '../../models/firebase.models';
@@ -33,6 +34,10 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['drag', 'symbol', 'actions'];
 
   @ViewChild('table') table: MatTable<Symbol> | undefined;
+
+  @ViewChild('paginator') set paginator(p: MatPaginator) {
+    this.dataSource.paginator = p;
+  }
 
   lists: List[] = [];
   selectedList: string = CONSTANTS.LIST_DEFAULT_NAME;

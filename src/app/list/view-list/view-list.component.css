@@ -36,6 +36,23 @@
   vertical-align: middle;
 }
 
+.delete-icon {
+  cursor: pointer;
+}
+
+.paginator-centered {
+  display: flex;
+  justify-content: center;
+}
+
+.paginator-centered ::ng-deep .mat-mdc-paginator-container {
+  justify-content: center;
+}
+
+.paginator-centered ::ng-deep .mat-mdc-paginator-page-size-label {
+  display: none;
+}
+
 .cdk-drag-placeholder {
   opacity: 0.3;
 }
