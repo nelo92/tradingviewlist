@@ -30,6 +30,12 @@
   text-align: center;
 }
 
+.drag-handle {
+  cursor: grab;
+  color: #aaa;
+  vertical-align: middle;
+}
+
 .cdk-drag-placeholder {
   opacity: 0.3;
 }

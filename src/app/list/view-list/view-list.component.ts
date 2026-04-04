@@ -30,7 +30,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
 
   dataSource = new MatTableDataSource<Symbol>();
 
-  displayedColumns: string[] = ['symbol', 'actions'];
+  displayedColumns: string[] = ['drag', 'symbol', 'actions'];
 
   @ViewChild('table') table: MatTable<Symbol> | undefined;
 
@@ -86,7 +86,8 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     if (this.formSymbol.valid) {
       const symbol = this.formSymbol.value.symbol;
       const list = this.selectFormControl.value!;
-      this.listService.createSymbolForList(symbol, list);
+      const order = this.dataSource.data.length;
+      this.listService.createSymbolForList(symbol, list, order);
       this.formSymbol.reset();
     }
   }
@@ -100,13 +101,11 @@ export class ViewListComponent implements OnInit, AfterViewInit {
 
   onDropTable(event: CdkDragDrop<MatTableDataSource<Symbol>>) {
     console.log('onDropTable...');
-    console.log('event', event);
-    moveItemInArray(
-      this.dataSource.data,
-      event.previousIndex,
-      event.currentIndex
-    );
+    moveItemInArray(this.dataSource.data, event.previousIndex, event.currentIndex);
     this.table?.renderRows();
+    this.dataSource.data.forEach((symbol, index) => {
+      this.listService.updateSymbolOrder(this.selectedList, symbol.id, index);
+    });
     console.log('onDropTable.');
   }
 
