@@ -15,9 +15,10 @@ export interface DialogCreateListData {
 @Component({
     selector: 'app-view-list',
     templateUrl: './view-list.component.html',
+    styleUrls: ['./view-list.component.css'],
     standalone: false
 })
-export class ViewListComponent implements OnInit, AfterViewInit { 
+export class ViewListComponent implements OnInit, AfterViewInit {
 
   private formBuilder = inject(FormBuilder);
   private dialog = inject(MatDialog);
@@ -32,7 +33,6 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ['symbol', 'actions'];
 
   @ViewChild('table') table: MatTable<Symbol> | undefined;
-  // @ViewChild(MatPaginator) paginator: MatPaginator;
 
   lists: List[] = [];
   selectedList: string = CONSTANTS.LIST_DEFAULT_NAME;
@@ -42,7 +42,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     this.formSymbol = this.formBuilder.group({
       symbol: [null, Validators.required],
     });
-    
+
     console.log('init...');
     this.listService.loadList().subscribe((value) => {
       console.log('list resultat: ', value);
@@ -58,7 +58,6 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    // this.dataSource.paginator = this.paginator;
   }
 
   onChangeList() {

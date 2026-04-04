@@ -1,0 +1,39 @@
+.symbols-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px;
+}
+
+.symbol-card {
+  width: 140px;
+  cursor: grab;
+}
+
+.symbol-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px !important;
+}
+
+.drag-handle {
+  cursor: grab;
+  color: #aaa;
+  font-size: 18px;
+}
+
+.symbol-link {
+  font-weight: bold;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms ease;
+}
