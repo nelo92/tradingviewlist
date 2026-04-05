@@ -1,5 +1,14 @@
 # Notes de Version - TradingView List
 
+## [1.2.0] - 2026-04-06
+
+### ✨ Nouvelle fonctionnalité
+- **Pagination**
+  - Ajout de la pagination pour naviguer facilement entre les éléments de liste
+  - Amélioration de la lisibilité et du confort d'utilisation sur les longues listes
+
+---
+
 ## [1.1.0] - 2026-03-07
 
 ### 🔄 Migration majeure
