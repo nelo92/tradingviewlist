@@ -4,6 +4,7 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
+    //"site": "tradingview-list",
     "public": "dist/tradingviewlist/browser",
     "ignore": [
       "firebase.json",
