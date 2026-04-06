@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { environment } from 'src/environments/environment.development';
+import { AuthService } from './auth/auth.service';
 
 @Component({
     selector: 'app-root',
@@ -10,4 +11,12 @@ import { environment } from 'src/environments/environment.development';
 export class AppComponent {
   appName = 'Tradingview List';
   version: string = environment.version;
+
+  private authService = inject(AuthService);
+
+  isLoggedIn$ = this.authService.user$;
+
+  onLogout(): void {
+    this.authService.logout().subscribe();
+  }
 }
