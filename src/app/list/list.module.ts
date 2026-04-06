@@ -44,4 +44,4 @@ import { ListService } from './list.service';
   ],
   providers: [ListService],
 })
-export class ListModule {}
+export class ListModule { }
