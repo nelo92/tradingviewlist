@@ -15,6 +15,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatCardModule } from '@angular/material/card';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { ListService } from './list.service';
 
@@ -22,7 +23,6 @@ import { ListService } from './list.service';
   declarations: [ViewListComponent, DialogCreateListComponent],
   imports: [
     // Common
-    // NgIf,
     DragDropModule,
     // Material
     MatToolbarModule,
@@ -31,6 +31,7 @@ import { ListService } from './list.service';
     MatSelectModule,
     MatInputModule,
     MatMenuModule,
+    MatCardModule,
     MatTableModule,
     MatPaginatorModule,
     MatDialogModule,

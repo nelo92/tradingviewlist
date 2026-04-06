@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { collection, collectionData, deleteDoc, doc, Firestore, setDoc } from '@angular/fire/firestore';
+import { collection, collectionData, deleteDoc, doc, Firestore, orderBy, query, setDoc, updateDoc } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 import * as CONSTANTS from '../constants';
 import { List, Symbol } from '../models/firebase.models';
@@ -47,15 +47,24 @@ export class ListService {
   // -- Symbol --
 
   loadSymbolOfList(list: string): Observable<Symbol[]> {
-    return collectionData(collection(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}`), { idField: 'id' }) as Observable<Symbol[]>;
+    const ref = query(
+      collection(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}`),
+      orderBy('order')
+    );
+    return collectionData(ref, { idField: 'id' }) as Observable<Symbol[]>;
   }
 
-  createSymbolForList(symbol: string, list: string) {
+  createSymbolForList(symbol: string, list: string, order: number) {
     const ref = doc(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}/${symbol}`);
-    setDoc(ref, { name: symbol })
+    setDoc(ref, { name: symbol, order: order })
       .then((doc) => console.log('Document written with ID: ', symbol))
       .catch((error) => console.error('Error adding document: ', error));
+  }
 
+  updateSymbolOrder(list: string, id: string, order: number) {
+    const ref = doc(this.store, `${CONSTANTS.COLLECTION_LISTS}/${list}/${CONSTANTS.COLLECTION_SYMBOLS}/${id}`);
+    updateDoc(ref, { order })
+      .catch((error) => console.error('Error updating order: ', error));
   }
 
   deleteSymbol(list: string, id: string) {

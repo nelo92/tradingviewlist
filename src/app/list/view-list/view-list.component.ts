@@ -2,6 +2,7 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { AfterViewInit, Component, inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatTable, MatTableDataSource } from '@angular/material/table';
 import * as CONSTANTS from '../../constants';
 import { List, Symbol } from '../../models/firebase.models';
@@ -15,9 +16,10 @@ export interface DialogCreateListData {
 @Component({
     selector: 'app-view-list',
     templateUrl: './view-list.component.html',
+    styleUrls: ['./view-list.component.css'],
     standalone: false
 })
-export class ViewListComponent implements OnInit, AfterViewInit { 
+export class ViewListComponent implements OnInit, AfterViewInit {
 
   private formBuilder = inject(FormBuilder);
   private dialog = inject(MatDialog);
@@ -29,10 +31,13 @@ export class ViewListComponent implements OnInit, AfterViewInit {
 
   dataSource = new MatTableDataSource<Symbol>();
 
-  displayedColumns: string[] = ['symbol', 'actions'];
+  displayedColumns: string[] = ['drag', 'symbol', 'actions'];
 
   @ViewChild('table') table: MatTable<Symbol> | undefined;
-  // @ViewChild(MatPaginator) paginator: MatPaginator;
+
+  @ViewChild('paginator') set paginator(p: MatPaginator) {
+    this.dataSource.paginator = p;
+  }
 
   lists: List[] = [];
   selectedList: string = CONSTANTS.LIST_DEFAULT_NAME;
@@ -42,7 +47,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     this.formSymbol = this.formBuilder.group({
       symbol: [null, Validators.required],
     });
-    
+
     console.log('init...');
     this.listService.loadList().subscribe((value) => {
       console.log('list resultat: ', value);
@@ -58,7 +63,6 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    // this.dataSource.paginator = this.paginator;
   }
 
   onChangeList() {
@@ -87,7 +91,8 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     if (this.formSymbol.valid) {
       const symbol = this.formSymbol.value.symbol;
       const list = this.selectFormControl.value!;
-      this.listService.createSymbolForList(symbol, list);
+      const order = this.dataSource.data.length;
+      this.listService.createSymbolForList(symbol, list, order);
       this.formSymbol.reset();
     }
   }
@@ -101,13 +106,11 @@ export class ViewListComponent implements OnInit, AfterViewInit {
 
   onDropTable(event: CdkDragDrop<MatTableDataSource<Symbol>>) {
     console.log('onDropTable...');
-    console.log('event', event);
-    moveItemInArray(
-      this.dataSource.data,
-      event.previousIndex,
-      event.currentIndex
-    );
+    moveItemInArray(this.dataSource.data, event.previousIndex, event.currentIndex);
     this.table?.renderRows();
+    this.dataSource.data.forEach((symbol, index) => {
+      this.listService.updateSymbolOrder(this.selectedList, symbol.id, index);
+    });
     console.log('onDropTable.');
   }
 
