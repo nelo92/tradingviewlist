@@ -26,7 +26,6 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   private listService = inject(ListService);
 
   selectFormControl = new FormControl(null, Validators.required);
-
   formSymbol!: FormGroup;
 
   dataSource = new MatTableDataSource<Symbol>();
@@ -45,6 +44,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.formSymbol = this.formBuilder.group({
+      source: [CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE, Validators.required],
       symbol: [null, Validators.required],
     });
 
@@ -89,11 +89,13 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   onCreateSymbol() {
     console.log('onCreateSymbol...');
     if (this.formSymbol.valid) {
-      const symbol = this.formSymbol.value.symbol;
+      const { source, symbol } = this.formSymbol.value;
       const list = this.selectFormControl.value!;
       const order = this.dataSource.data.length;
-      this.listService.createSymbolForList(symbol, list, order);
-      this.formSymbol.reset();
+      const fullSymbol = this.generateFullSymbol(source, symbol);
+      console.log('fullSymbol', fullSymbol);
+      this.listService.createSymbolForList(fullSymbol, list, order);
+      this.formSymbol.reset({ source: CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE, symbol: null });
     }
   }
 
@@ -112,6 +114,20 @@ export class ViewListComponent implements OnInit, AfterViewInit {
       this.listService.updateSymbolOrder(this.selectedList, symbol.id, index);
     });
     console.log('onDropTable.');
+  }
+
+  onSourceFocus() {
+    const sourceControl = this.formSymbol.get('source');
+    if (sourceControl?.value === CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE) {
+      sourceControl.setValue('');
+    }
+  }
+
+  onSourceBlur() {
+    const sourceControl = this.formSymbol.get('source');
+    if (!sourceControl?.value) {
+      sourceControl?.setValue(CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE);
+    }
   }
 
   onClickSymbol(elt: Symbol) {
@@ -136,12 +152,17 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     console.log('onOpenDialogCreateList.');
   }
 
-  generateLink(symbol: string): string {
-    return (
-      CONSTANTS.TRADINGVIEW_SYMBOL_LINK +
-      CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE +
-      CONSTANTS.TRADINGVIEW_SYMBOL_LINK_SEP +
-      symbol
-    );
+  generateLink(fullSymbol: string): string {
+    return CONSTANTS.TRADINGVIEW_SYMBOL_LINK + fullSymbol;
   }
+
+  generateFullSymbol(source: string, symbol: string, ): string {
+    return source + CONSTANTS.TRADINGVIEW_SYMBOL_LINK_SEP + symbol;
+  }
+
+  getSymbolOfFullSymbol(fullSymbol: string): string {
+    const parts = fullSymbol.split(CONSTANTS.TRADINGVIEW_SYMBOL_LINK_SEP);
+    return parts[1] ;
+  }
+
 }

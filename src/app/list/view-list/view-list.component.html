@@ -28,17 +28,25 @@
           </mat-menu>
         </div>
       </form>
-    </div>
+    </div>  
     <div class="col">
-      <form [formGroup]="formSymbol" (ngSubmit)="onCreateSymbol()">
-        <mat-form-field class="example-form-field">
-          <mat-label>Symbol</mat-label>
-          <input matInput type="text" formControlName="symbol" oninput="this.value = this.value.toUpperCase()" title="name of symbol"/>
-        </mat-form-field>
-        <button mat-icon-button type="submit" [disabled]="!formSymbol.valid">
-          <mat-icon>add_box</mat-icon>
-        </button>
-      </form>
+      <div class="d-flex flex-row align-items-center">
+        <form [formGroup]="formSymbol" (ngSubmit)="onCreateSymbol()">
+          <mat-form-field>
+            <mat-label>Source</mat-label>
+            <input matInput type="text" formControlName="source" oninput="this.value = this.value.toUpperCase()"
+              (focus)="onSourceFocus()" (blur)="onSourceBlur()" title="name of source" />
+          </mat-form-field>
+          <mat-form-field style="padding-left: 2px">
+            <mat-label>Symbol</mat-label>
+            <input matInput type="text" formControlName="symbol" oninput="this.value = this.value.toUpperCase()"
+              title="name of symbol" />
+          </mat-form-field>
+          <button mat-icon-button type="submit" [disabled]="!formSymbol.valid">
+            <mat-icon>add_box</mat-icon>
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 </div>
