@@ -4,8 +4,9 @@ import { adminGuard } from './admin.guard';
 import { MigrationFirestoreComponent } from './migration-firestore/migration-firestore.component';
 
 const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'migration-firestore' },
-  { path: 'migration-firestore', canActivate: [adminGuard], component: MigrationFirestoreComponent },
+  // Admin routes desactivated by default for safety, uncomment to activate
+  // { path: '', pathMatch: 'full', redirectTo: 'migration-firestore' },
+  // { path: 'migration-firestore', canActivate: [adminGuard], component: MigrationFirestoreComponent },
 ];
 
 @NgModule({
