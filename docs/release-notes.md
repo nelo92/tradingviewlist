@@ -1,5 +1,16 @@
 # Notes de Version - TradingView List
 
+## [1.3.0] - 2026-04-11
+
+### ✨ Nouvelle fonctionnalité
+- **Gestion des listes par utilisateur**
+  - Chaque utilisateur authentifié dispose maintenant de ses propres listes
+  - Les listes sont isolées par compte pour une meilleure confidentialité des données
+  - Création/vérification automatiques des données utilisateur à la connexion
+  - Meilleure cohérence de l'expérience entre connexion classique et connexion Google
+
+---
+
 ## [1.2.0] - 2026-04-06
 
 ### ✨ Nouvelle fonctionnalité

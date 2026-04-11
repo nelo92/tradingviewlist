@@ -1,0 +1,26 @@
+<div class="migration-container">
+  <h2>Migration Firestore</h2>
+
+  <p>
+    Presence of the collections <strong>lists</strong>:
+    @if (hasListsCollection === null) {
+      <span>...</span>
+    } @else {
+      <span>{{ hasListsCollection ? 'yes' : 'no' }}</span>
+    }
+  </p>
+
+  <button mat-raised-button color="primary" [disabled]="!hasListsCollection || migrating" (click)="onMigrate()">
+    Migrate
+  </button>
+
+  @if (migrating) {
+    <p class="status-info">Migration in progress...</p>
+  }
+  @if (migrationSuccess) {
+    <p class="status-success">Migration completed successfully.</p>
+  }
+  @if (migrationError) {
+    <p class="status-error">Migration failed: {{ migrationError }}</p>
+  }
+</div>
