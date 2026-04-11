@@ -1,4 +1,5 @@
 // collection
+export const COLLECTION_USERS = 'users';
 export const COLLECTION_LISTS = 'lists';
 export const COLLECTION_SYMBOLS = 'symbols';
 

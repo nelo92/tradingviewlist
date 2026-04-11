@@ -1,0 +1,7 @@
+.migration-container {
+  padding: 24px;
+}
+
+.status-info   { margin-top: 12px; color: #1976d2; }
+.status-success { margin-top: 12px; color: #388e3c; }
+.status-error  { margin-top: 12px; color: #f44336; }

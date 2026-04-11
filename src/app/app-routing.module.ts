@@ -13,6 +13,10 @@ const routes: Routes = [
     canActivate: [authGuard],
     loadChildren: () => import('./list/list.module').then((m) => m.ListModule),
   },
+  {
+    path: 'admin',
+    loadChildren: () => import('./admin/admin.module').then((m) => m.AdminModule),
+  },
 ];
 
 @NgModule({

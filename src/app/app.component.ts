@@ -14,7 +14,7 @@ export class AppComponent {
 
   private authService = inject(AuthService);
 
-  isLoggedIn$ = this.authService.user$;
+  currentUser$ = this.authService.user$;
 
   onLogout(): void {
     this.authService.logout().subscribe();
