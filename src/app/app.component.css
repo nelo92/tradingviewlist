@@ -1,3 +1,10 @@
 .toolbar-spacer {
   flex: 1 1 auto;
 }
+
+.title-multiline {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  margin-left: 10px;
+}

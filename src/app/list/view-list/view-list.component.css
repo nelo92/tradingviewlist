@@ -49,6 +49,57 @@
   justify-content: center;
 }
 
+.top-panel {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background: white;
+}
+
+.top-panel .row {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.top-panel .col {
+  min-width: 260px;
+  flex: 1 1 280px;
+}
+
+.nowrap-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.symbol-form-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.top-panel mat-form-field {
+  min-width: 110px;
+  flex: 1 1 auto;
+}
+
+.top-panel button[mat-icon-button] {
+  flex: 0 0 auto;
+}
+
+.symbol-field-spacer {
+  padding-left: 2px;
+}
+
+.table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
 .paginator-centered ::ng-deep .mat-mdc-paginator-page-size-label {
   display: none;
 }

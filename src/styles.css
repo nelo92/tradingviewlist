@@ -7,6 +7,30 @@
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
+body.dark-theme {
+  background-color: #1b1b1f;
+  color: #e0e0e0;
+}
+
+body.dark-theme .mat-toolbar,
+body.dark-theme .bg-primary {
+  background-color: #252528 !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .mat-table,
+body.dark-theme .mat-header-cell,
+body.dark-theme .mat-cell,
+body.dark-theme .mat-row,
+body.dark-theme .mat-header-row {
+  color: #ffffff;
+}
+
+body.dark-theme .mat-form-field-infix,
+body.dark-theme input {
+  color: #ffffff;
+}
+
 .symbol-link {
   cursor: pointer;
 }

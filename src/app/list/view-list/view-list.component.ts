@@ -145,7 +145,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     dialogRef.afterClosed().subscribe((result) => {
       console.log('The dialog was closed');
       console.log('result: ', result);
-      this.selectedList = result;
+      this.selectedList = result ?? CONSTANTS.LIST_DEFAULT_NAME;
       this.onChangeList();
       this.setDisabledDeleteList();
     });
