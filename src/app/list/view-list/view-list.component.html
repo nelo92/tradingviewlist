@@ -1,57 +1,57 @@
-<div class="container">
-  <div class="row">
-    <div class="col">
-      <form>
-        <div class="d-flex flex-row">
-          <mat-form-field>
-            <mat-select [formControl]="selectFormControl" [(ngModel)]="selectedList" (selectionChange)="onChangeList()"
-              required>
-              @for (option of lists; track option) {
-                <mat-option [value]="option.id">{{ option.name }}</mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-          <button mat-icon-button type="button" [matMenuTriggerFor]="menu">
-            <mat-icon>more_vert</mat-icon>
-          </button>
-        </div>
-        <div class="d-flex flex-row">
-          <mat-menu #menu="matMenu">
-            <button mat-menu-item type="button" (click)="onOpenDialogCreateList()">
-              <mat-icon>add_circle</mat-icon>
-              <span>Create</span>
+<div class="table-container mat-elevation-z8 top-panel">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <form>
+          <div class="d-flex flex-row nowrap-row">
+            <mat-form-field>
+              <mat-select [formControl]="selectFormControl" [(ngModel)]="selectedList" (selectionChange)="onChangeList()"
+                required>
+                @for (option of lists; track option) {
+                  <mat-option [value]="option.id">{{ option.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button mat-icon-button type="button" [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
             </button>
-            <button mat-menu-item type="button" [disabled]="disabledDeleteList" (click)="onDeleteList()">
-              <mat-icon>remove_circle</mat-icon>
-              <span>Delete</span>
-            </button>
-          </mat-menu>
-        </div>
-      </form>
-    </div>  
-    <div class="col">
-      <div class="d-flex flex-row align-items-center">
-        <form [formGroup]="formSymbol" (ngSubmit)="onCreateSymbol()">
-          <mat-form-field>
-            <mat-label>Source</mat-label>
-            <input matInput type="text" formControlName="source" oninput="this.value = this.value.toUpperCase()"
-              (focus)="onSourceFocus()" (blur)="onSourceBlur()" title="name of source" />
-          </mat-form-field>
-          <mat-form-field style="padding-left: 2px">
-            <mat-label>Symbol</mat-label>
-            <input matInput type="text" formControlName="symbol" oninput="this.value = this.value.toUpperCase()"
-              title="name of symbol" />
-          </mat-form-field>
-          <button mat-icon-button type="submit" [disabled]="!formSymbol.valid">
-            <mat-icon>add_box</mat-icon>
-          </button>
+          </div>
+          <div class="d-flex flex-row">
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item type="button" (click)="onOpenDialogCreateList()">
+                <mat-icon>add_circle</mat-icon>
+                <span>Create</span>
+              </button>
+              <button mat-menu-item type="button" [disabled]="disabledDeleteList" (click)="onDeleteList()">
+                <mat-icon>remove_circle</mat-icon>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </div>
         </form>
+      </div>
+      <div class="col">
+        <div class="d-flex flex-row align-items-center nowrap-row">
+          <form [formGroup]="formSymbol" (ngSubmit)="onCreateSymbol()" class="symbol-form-row">
+            <mat-form-field>
+              <mat-label>Source</mat-label>
+              <input matInput type="text" formControlName="source" oninput="this.value = this.value.toUpperCase()"
+                (focus)="onSourceFocus()" (blur)="onSourceBlur()" title="name of source" />
+            </mat-form-field>
+            <mat-form-field class="symbol-field-spacer">
+              <mat-label>Symbol</mat-label>
+              <input matInput type="text" formControlName="symbol" oninput="this.value = this.value.toUpperCase()"
+                title="name of symbol" />
+            </mat-form-field>
+            <button mat-icon-button type="submit" [disabled]="!formSymbol.valid">
+              <mat-icon>add_box</mat-icon>
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 </div>
-
-<br/>
 
 <div class="table-container mat-elevation-z8">
   <table mat-table #table [dataSource]="dataSource"
@@ -75,11 +75,9 @@
       </td>
     </ng-container>
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns" cdkDrag [cdkDragData]="row"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns" cdkDrag [cdkDragData]="row"
+      (cdkDragStarted)="onDragStarted()" (cdkDragEnded)="onDragEnded()"></tr>
   </table>
 
   <mat-paginator #paginator [pageSize]="25" [pageSizeOptions]="[5, 25, 50, 100]" showFirstLastButtons class="paginator-centered"></mat-paginator>
 </div>
-
-<br/>
-<br />

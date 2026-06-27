@@ -1,5 +1,16 @@
 # Notes de Version - TradingView List
 
+## [1.4.0] - 2026-06-27
+
+### 🎨 Évolutions UX / Design
+- **Curseur drag & drop amélioré**
+  - Curseur main ouverte (`grab`) au survol de l'icône de déplacement
+  - Curseur main fermée (`grabbing`) pendant le glisser-déposer d'une ligne
+- **Thème et typographie**
+  - Revue générale de l'UX et ajout d'une police de thème personnalisée
+
+---
+
 ## [1.3.0] - 2026-04-11
 
 ### ✨ Nouvelle fonctionnalité

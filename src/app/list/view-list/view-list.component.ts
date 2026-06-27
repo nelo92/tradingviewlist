@@ -106,6 +106,14 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     console.log('onDeleteSymbol.');
   }
 
+  onDragStarted() {
+    document.body.classList.add('grabbing');
+  }
+
+  onDragEnded() {
+    document.body.classList.remove('grabbing');
+  }
+
   onDropTable(event: CdkDragDrop<MatTableDataSource<Symbol>>) {
     console.log('onDropTable...');
     moveItemInArray(this.dataSource.data, event.previousIndex, event.currentIndex);
@@ -145,7 +153,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     dialogRef.afterClosed().subscribe((result) => {
       console.log('The dialog was closed');
       console.log('result: ', result);
-      this.selectedList = result;
+      this.selectedList = result ?? CONSTANTS.LIST_DEFAULT_NAME;
       this.onChangeList();
       this.setDisabledDeleteList();
     });
