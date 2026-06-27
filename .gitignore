@@ -299,11 +299,16 @@ dist
 /.angular/
 
 
-### Firebase ###
-.idea
+/.idea/
+
 **/node_modules/*
 **/.firebaserc
-
-### Firebase Patch ###
-.runtimeconfig.json
 .firebase/
+
+.runtimeconfig.json
+
+/tmp/
+
+/.github/
+
+/src/environments/firebase.config.ts

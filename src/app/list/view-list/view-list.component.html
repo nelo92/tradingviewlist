@@ -36,7 +36,7 @@
             <mat-form-field>
               <mat-label>Source</mat-label>
               <input matInput type="text" formControlName="source" oninput="this.value = this.value.toUpperCase()"
-                (focus)="onSourceFocus()" (blur)="onSourceBlur()" title="name of source" />
+                (focus)="onSourceFocus()" title="name of source" />
             </mat-form-field>
             <mat-form-field class="symbol-field-spacer">
               <mat-label>Symbol</mat-label>
@@ -66,6 +66,12 @@
       <th mat-header-cell *matHeaderCellDef>Symbol</th>
       <td mat-cell *matCellDef="let element">
         <a class="symbol-link" (click)="onClickSymbol(element)">{{ element.name }}</a>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="price">
+      <th mat-header-cell *matHeaderCellDef>Price</th>
+      <td mat-cell *matCellDef="let element">
+        {{ element.price ?? priceNotAvailable }}
       </td>
     </ng-container>
     <ng-container matColumnDef="actions">

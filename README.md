@@ -8,16 +8,11 @@ Application Angular + Firebase pour gerer des watchlists de symboles et ouvrir r
 - Firebase Hosting: https://tradingview-list.firebaseapp.com
 - Trello: https://trello.com/b/n9GEoL54/tradingview-list
 
-## Fonctionnalites
+## Project configuration
 
-- Creation de listes personnalisees (ex: `SCALPING`, `SWING`, `ALTS`)
-- Creation automatique d'une liste `DEFAULT` au premier lancement
-- Suppression d'une liste (avec suppression de ses symboles associes)
-- Ajout de symboles (normalises en majuscules dans le formulaire)
-- Suppression d'un symbole
-- Reorganisation des symboles par drag & drop
-- Persistance de l'ordre des symboles en base
-- Ouverture d'un symbole en 1 clic sur TradingView (prefixe exchange `BINANCE`)
+#### pre requirements
+
+Need file <firebase.config> and put it in directory src/environnements
 
 ## Stack technique
 

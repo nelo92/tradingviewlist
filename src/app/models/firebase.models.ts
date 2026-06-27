@@ -13,6 +13,7 @@ export interface Symbol {
   id: string;
   name: string;
   order: number;
+  price?: string;
 }
 
 export interface Section {

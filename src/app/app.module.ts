@@ -9,6 +9,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { BrowserModule } from '@angular/platform-browser';
 import { AsyncPipe } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from 'src/environments/environment.development';
@@ -24,6 +25,7 @@ import { AppComponent } from './app.component';
     MatButtonModule,
     MatTooltipModule,
     AsyncPipe,
+    HttpClientModule,
     // --
     BrowserModule,
     AppRoutingModule,
@@ -35,7 +37,7 @@ import { AppComponent } from './app.component';
     }),
     NgbModule,
   ],
-  providers: [  
+  providers: [
     provideZoneChangeDetection(),
     // Firebase
     provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),

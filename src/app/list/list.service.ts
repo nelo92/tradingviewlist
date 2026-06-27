@@ -1,7 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { Auth } from '@angular/fire/auth';
 import { collection, collectionData, deleteDoc, doc, Firestore, orderBy, query, setDoc, updateDoc } from '@angular/fire/firestore';
-import { from, Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { catchError, from, map, Observable, of } from 'rxjs';
 import * as CONSTANTS from '../constants';
 import { List, Symbol } from '../models/firebase.models';
 
@@ -12,6 +13,7 @@ export class ListService {
 
   private store = inject(Firestore);
   private auth = inject(Auth);
+  private http = inject(HttpClient);
 
   private get listsPath(): string {
     const uid = this.auth.currentUser?.uid;
@@ -89,6 +91,62 @@ export class ListService {
     deleteDoc(ref)
       .then(() => console.log('Document successfully deleted!'))
       .catch((error) => console.error('Error removing document: ', error));
+  }
+
+  getSymbolPrice(fullSymbol: string): Observable<string> {
+    console.log('Calling getSymbolPrice for', fullSymbol);
+    if (!this.canCallPriceApi(fullSymbol)) {
+      console.log('ListService - getSymbolPrice skipped for', fullSymbol);
+      return of(CONSTANTS.PRICE_NOT_AVAILABLE);
+    }
+    const symbol = this.getApiSymbol(fullSymbol);
+    console.log('ListService - getSymbolPrice', fullSymbol, symbol);
+    return this.http.get<{ symbol: string; price: string }>(`${CONSTANTS.BINANCE_API}${symbol}`).pipe(
+      map((response) => this.formatPrice(response.price)),
+      catchError((error) => {
+        console.error('ListService - getSymbolPrice error', fullSymbol, error);
+        return of(CONSTANTS.PRICE_NOT_AVAILABLE);
+      })
+    );
+  }
+
+  private canCallPriceApi(fullSymbol: string): boolean {
+    const separator = CONSTANTS.TRADINGVIEW_SYMBOL_LINK_SEP;
+    if (!fullSymbol.includes(separator)) {
+      return true;
+    }
+    return fullSymbol.startsWith(`${CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE}${separator}`);
+  }
+
+  // private getYahooSymbolPrice(symbol: string): Observable<string> {
+  //   console.log('Calling getYahooSymbolPrice for', symbol);
+  //   return this.http.get<any>(`${CONSTANTS.YAHOO_API}${symbol}`).pipe(
+  //     map((response) => {
+  //       const price = response?.chart?.result?.[0]?.meta?.regularMarketPrice;
+  //       if (price == null) {
+  //         throw new Error('Yahoo API did not return a price');
+  //       }
+  //       return this.formatPrice(price.toString());
+  //     }),
+  //     catchError((error) => {
+  //       console.error('ListService - getYahooSymbolPrice error', symbol, error);
+  //       return of(CONSTANTS.PRICE_NOT_AVAILABLE);
+  //     })
+  //   );
+  // }
+
+  private formatPrice(price: string): string {
+    const parsed = Number(price);
+    if (Number.isNaN(parsed)) {
+      return price;
+    }
+    const formatted = parsed.toFixed(2).replace(/\.0+$|(?<=\.[0-9]*?)0+$/g, '');
+    return formatted;
+  }
+
+  private getApiSymbol(fullSymbol: string): string {
+    const parts = fullSymbol.split(CONSTANTS.TRADINGVIEW_SYMBOL_LINK_SEP);
+    return parts.length > 1 ? parts[1] : fullSymbol;
   }
 
 }
