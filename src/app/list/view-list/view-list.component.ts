@@ -30,7 +30,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
 
   dataSource = new MatTableDataSource<Symbol>();
 
-  displayedColumns: string[] = ['drag', 'symbol', 'actions'];
+  displayedColumns: string[] = ['drag', 'symbol', 'price', 'actions'];
 
   @ViewChild('table') table: MatTable<Symbol> | undefined;
 
@@ -41,10 +41,11 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   lists: List[] = [];
   selectedList: string = CONSTANTS.LIST_DEFAULT_NAME;
   disabledDeleteList: boolean = true;
+  priceNotAvailable = CONSTANTS.PRICE_NOT_AVAILABLE;
 
   ngOnInit(): void {
     this.formSymbol = this.formBuilder.group({
-      source: [CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE, Validators.required],
+      source: [CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE],
       symbol: [null, Validators.required],
     });
 
@@ -57,6 +58,7 @@ export class ViewListComponent implements OnInit, AfterViewInit {
         .subscribe((value) => {
           console.log('list symbol: ', value);
           this.dataSource.data = value;
+          this.loadSymbolPrices(value);
         });
     });
     console.log('init.');
@@ -70,8 +72,18 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     this.listService.loadSymbolOfList(this.selectedList).subscribe((value) => {
       console.log('list symbol: ', value);
       this.dataSource.data = value;
+      this.loadSymbolPrices(value);
     });
     this.setDisabledDeleteList();
+  }
+
+  private loadSymbolPrices(symbols: Symbol[]) {
+    symbols.forEach((symbol) => {
+      this.listService.getSymbolPrice(symbol.name).subscribe((price) => {
+        symbol.price = price;
+        this.table?.renderRows();
+      });
+    });
   }
 
   setDisabledDeleteList() {
@@ -131,13 +143,6 @@ export class ViewListComponent implements OnInit, AfterViewInit {
     }
   }
 
-  onSourceBlur() {
-    const sourceControl = this.formSymbol.get('source');
-    if (!sourceControl?.value) {
-      sourceControl?.setValue(CONSTANTS.TRADINGVIEW_EXCHANGE_BINANCE);
-    }
-  }
-
   onClickSymbol(elt: Symbol) {
     console.log('onClickSymbol...');
     console.log('elt', elt);
@@ -165,7 +170,10 @@ export class ViewListComponent implements OnInit, AfterViewInit {
   }
 
   generateFullSymbol(source: string, symbol: string, ): string {
-    return source + CONSTANTS.TRADINGVIEW_SYMBOL_LINK_SEP + symbol;
+    if (source && String(source).trim() !== '') {
+      return source + CONSTANTS.TRADINGVIEW_SYMBOL_LINK_SEP + symbol;
+    }
+    return symbol;
   }
 
   getSymbolOfFullSymbol(fullSymbol: string): string {
