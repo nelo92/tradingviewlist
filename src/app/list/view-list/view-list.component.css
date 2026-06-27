@@ -1,3 +1,8 @@
+:host {
+  display: block;
+  padding-bottom: 2.5rem;
+}
+
 .symbols-grid {
   display: flex;
   flex-wrap: wrap;
@@ -17,10 +22,16 @@
   padding: 8px !important;
 }
 
+/* .drag-handle:hover {
+  background-color: #000;
+    cursor: grab !important;
+} */
+
 .drag-handle {
   cursor: grab;
   color: #aaa;
   font-size: 18px;
+    vertical-align: middle;
 }
 
 .symbol-link {
@@ -28,12 +39,6 @@
   cursor: pointer;
   flex: 1;
   text-align: center;
-}
-
-.drag-handle {
-  cursor: grab;
-  color: #aaa;
-  vertical-align: middle;
 }
 
 .delete-icon {
@@ -88,6 +93,8 @@
 
 .top-panel button[mat-icon-button] {
   flex: 0 0 auto;
+  align-self: center;
+  margin-bottom: 0.8em;
 }
 
 .symbol-field-spacer {

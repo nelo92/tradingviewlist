@@ -41,3 +41,8 @@ body.dark-theme input {
 .bg-primary {
   background-color:#3f51b5 !important;
 }
+
+body.grabbing,
+body.grabbing * {
+  cursor: grabbing !important;
+}
