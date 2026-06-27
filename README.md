@@ -70,3 +70,7 @@ firebase deploy --only hosting
 ```
 
 Voir aussi: `docs/firebase-command.md`.
+
+## Notes de version
+
+Consulter les [Release Notes](docs/release-notes.md) pour l'historique des versions et changements.
